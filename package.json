@@ -1,0 +1,12 @@
+{
+  "name": "clipstudio",
+  "version": "0.1.0",
+  "description": "Éditeur vidéo maison dans le navigateur (style CapCut/Canva) — import drag & drop, transitions, texte, stickers, export MP4.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "author": "",
+  "license": "MIT"
+}

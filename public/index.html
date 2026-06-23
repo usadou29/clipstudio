@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipStudio — Montage vidéo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;700;900&family=Pacifico&family=Poppins:wght@400;600;700;900&display=swap"
+    rel="stylesheet" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✂️ <span>ClipStudio</span></div>
+    <input id="projectName" class="proj-name" value="Mon montage" spellcheck="false" />
+    <div class="topbar-right">
+      <label class="ratio-label">Format
+        <select id="ratioSelect">
+          <option value="9:16">Vertical 9:16</option>
+          <option value="1:1">Carré 1:1</option>
+          <option value="16:9">Paysage 16:9</option>
+          <option value="4:5">Portrait 4:5</option>
+        </select>
+      </label>
+      <button id="exportBtn" class="btn-primary">⬇️ Exporter MP4</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Barre latérale gauche -->
+    <aside class="sidebar">
+      <nav class="tabs">
+        <button class="tab active" data-tab="media">🖼️<span>Médias</span></button>
+        <button class="tab" data-tab="text">🔤<span>Texte</span></button>
+        <button class="tab" data-tab="stickers">⭐<span>Stickers</span></button>
+        <button class="tab" data-tab="audio">🎵<span>Audio</span></button>
+      </nav>
+
+      <section class="tab-panel active" data-panel="media">
+        <button id="importBtn" class="btn-block">+ Importer photos / vidéos</button>
+        <p class="hint">Glissez-déposez vos fichiers ici ou dans la timeline.</p>
+        <div id="mediaGrid" class="media-grid"></div>
+      </section>
+
+      <section class="tab-panel" data-panel="text">
+        <button class="btn-block add-text" data-preset="title">+ Titre</button>
+        <button class="btn-block add-text" data-preset="subtitle">+ Sous-titre</button>
+        <button class="btn-block add-text" data-preset="caption">+ Légende (pastille)</button>
+        <p class="hint">Le texte est ajouté à l'instant courant. Cliquez-le dans la timeline pour le régler.</p>
+      </section>
+
+      <section class="tab-panel" data-panel="stickers">
+        <div id="stickerGrid" class="sticker-grid"></div>
+      </section>
+
+      <section class="tab-panel" data-panel="audio">
+        <button id="audioBtn" class="btn-block">+ Ajouter une musique</button>
+        <div id="audioInfo" class="audio-info"></div>
+      </section>
+    </aside>
+
+    <!-- Aperçu central -->
+    <section class="stage">
+      <div class="preview-wrap">
+        <canvas id="preview"></canvas>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="play">▶</button>
+        <span id="timeLabel" class="time">0:00 / 0:00</span>
+      </div>
+    </section>
+
+    <!-- Inspecteur droit -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-empty">Sélectionnez un clip ou un texte pour le modifier.</div>
+    </aside>
+  </main>
+
+  <!-- Timeline -->
+  <footer class="timeline-area">
+    <div class="tl-toolbar">
+      <span class="tl-title">Timeline</span>
+      <span id="tlTime" class="tl-time">0:00 / 0:00</span>
+      <span class="tl-tip">Glissez la tête de lecture sur la règle · tirez le bord droit d'un clip pour sa durée · glissez un clip pour le déplacer</span>
+    </div>
+    <div id="timeline" class="timeline">
+      <div id="tlInner" class="tl-inner">
+        <div id="tlRuler" class="tl-ruler"></div>
+        <div id="clipTrack" class="clip-track"></div>
+        <div id="overlayTrack" class="overlay-track"></div>
+        <div id="playhead" class="tl-playhead"><span class="tl-playhead-head"></span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay d'export -->
+  <div id="exportOverlay" class="export-overlay hidden">
+    <div class="export-box">
+      <h3 id="expTitle">Export en cours…</h3>
+      <div class="progress"><div id="expBar" class="progress-bar"></div></div>
+      <p id="expMsg" class="exp-msg">Préparation…</p>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden />
+  <input type="file" id="audioInput" accept="audio/*" hidden />
+  <div id="dropZone" class="drop-zone hidden">Déposez vos médias ici</div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

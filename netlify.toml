@@ -1,0 +1,16 @@
+# Configuration de déploiement Netlify pour ClipStudio.
+# L'app est 100 % statique : on publie simplement le dossier public/.
+
+[build]
+  publish = "public"
+  # Pas d'étape de build (pas de bundler) :
+  command = ""
+
+# En-têtes requis par ffmpeg.wasm (SharedArrayBuffer) pour l'export MP4.
+# Sans ces deux en-têtes, l'export retombe en WebM.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "require-corp"
+    Cross-Origin-Resource-Policy = "cross-origin"

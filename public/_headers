@@ -1,0 +1,6 @@
+# Filet de sécurité : Netlify lit aussi ce fichier (publié à la racine du site).
+# Mêmes en-têtes que netlify.toml, requis pour l'export MP4 (ffmpeg.wasm).
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
